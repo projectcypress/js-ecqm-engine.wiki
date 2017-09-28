@@ -10,6 +10,10 @@ Cypress hopes to eventually perform all of its measure calculation using CQL mea
 
 - Cypress's current library that extracts quality measure information and performs measure calculations - https://github.com/projectcypress/quality-measure-engine
 - Clinical Quality Language (CQL) - https://github.com/cqframework/clinical_quality_language
+    - Patient QDM - https://github.com/cqframework/clinical_quality_language/blob/master/Src/java/qdm/schema/qdm.5.3.xsd
+    - CQL-to-Elm - https://github.com/cqframework/clinical_quality_language/tree/master/Src/java/cql-to-elm/src/main/java/org/cqframework/cql/cql2elm
+    - cql4browsers (Converting CQL's Elm translation into Javascript methods) - https://github.com/cqframework/clinical_quality_language/blob/master/Src/coffeescript/cql-execution/src/example/browser/cql4browsers.js
+        - Bonnie uses a copy of this file found here - https://github.com/projecttacoma/cql_qdm_patientapi/blob/master/vendor/assets/javascripts/cql4browsers.js
 - Interface from HDS patient model to QDM CQL execution engine - https://github.com/projecttacoma/cql_qdm_patientapi
 
 ### Intended Process For Developing This Library ###
