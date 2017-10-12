@@ -1,0 +1,51 @@
+###Architecture Planning – JS ECQME###
+
+- Testing
+    - Test Measures – Sam and Dave’s picks
+        - At least one happy path
+        - At least one not-so-happy path
+        - Happy path will be the only one worked with earlier on.
+            - Especially in the first round of implementing functionality for HQMF
+- Patient Source
+    - Requirements
+        - Interact with Mongo for all patient storage
+        - QDM (later, CQL version) Patient structure
+        - QDM (early, HQMF version) Patient structure
+        - Load QDM patient
+        - Translate HDS Patient model to QDM (existing)
+        - Load HDS patient
+        - With Bonnie, must also translate QDM to saving in HDS
+    - External Libraries to Integrate/Customize
+        - patientapi
+            - Translate HDS patient to QDM, version number of what HQMF uses
+                - Unclean in structure right now, even has extensions in hqmf2js.
+                    May want to be refactored in a new branch to clean it up.
+        - cql-patient-api
+            - Translate HDS patient to QDM, version number of what CQL uses
+        - TODO: Find out how Bonnie translates QDM to HDS
+    - Acceptance Criteria
+        - First Pass
+            - Patient returned, consistent with patientapi specs
+        - Second Pass
+            - CQL integration included as a second option
+            - Patient returned, consistent with cql-patient-api specs
+- Measure Source
+    - Requirements
+        - Interact with Mongo for all measure storage
+            - Interact from both a web endpoint, and from a Node.js endpoint (such as Mongoose)
+        - Measure Logic models
+        - Load HQMF measures interpreted as JavaScript
+        - Load CQL measures interpreted as Elm
+    - Existing Libraries
+        - Bonnie
+    - TODO: Acceptance Criteria
+- Execution Engine - All using V8
+    - Requirements
+        - Execute HQMF measures against older QDM version patients
+        - Execute CQL measures against newer QDM version patients
+    - TODO: Acceptance Criteria
+- Results Storage
+    - Requirements
+        - Interact with Mongo for results storage
+        - Models/interfaces for storing results
+    - TODO: Acceptance Criteria
