@@ -1,4 +1,4 @@
-###Architecture Planning – JS ECQME###
+### Architecture Planning – JS ECQME ###
 
 - Testing
     - Test Measures – Sam and Dave’s picks
