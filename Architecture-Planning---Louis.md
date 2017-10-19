@@ -4,8 +4,8 @@
     - Test Measures – Sam and Dave’s picks
         - At least one happy path
         - At least one not-so-happy path
-        - Happy path will be the only one worked with earlier on.
-            - Especially in the first round of implementing functionality for HQMF
+        - Happy path will be the only one worked with earlier on for each standard.
+            - Especially in the second round of implementing functionality for HQMF
 - Patient Source
     - Requirements
         - Interact with Mongo for all patient storage
@@ -14,7 +14,6 @@
         - Load QDM patient
         - Translate HDS Patient model to QDM (existing)
         - Load HDS patient
-        - With Bonnie, must also translate QDM to saving in HDS
     - External Libraries to Integrate/Customize
         - patientapi
             - Translate HDS patient to QDM, version number of what HQMF uses
@@ -22,13 +21,12 @@
                     May want to be refactored in a new branch to clean it up.
         - cql-patient-api
             - Translate HDS patient to QDM, version number of what CQL uses
-        - TODO: Find out how Bonnie translates QDM to HDS
     - Acceptance Criteria
         - First Pass
-            - Patient returned, consistent with patientapi specs
-        - Second Pass
-            - CQL integration included as a second option
             - Patient returned, consistent with cql-patient-api specs
+        - Second Pass
+            - HQMF integration included as a second option
+            - Patient returned, consistent with patientapi specs
 - Measure Source
     - Requirements
         - Interact with Mongo for all measure storage
@@ -38,14 +36,24 @@
         - Load CQL measures interpreted as Elm
     - Existing Libraries
         - Bonnie
-    - TODO: Acceptance Criteria
+    - Acceptance Criteria
+        - First Pass
+            - CQL measure data returned, in a format ready to be run through cql4browsers
+        - Second pass
+            - QDM-based HQMF measure data returned, in a format ready to be map-reduced against patients
 - Execution Engine - All using V8
     - Requirements
         - Execute HQMF measures against older QDM version patients
         - Execute CQL measures against newer QDM version patients
-    - TODO: Acceptance Criteria
-- Results Storage
+    - Acceptance Criteria
+        - First pass
+            - For CQL, take patients and measures as arguments, return results model with calculation results
+        - Second pass
+            - Same as first pass, but for HQMF
+- Results Storage and Loading
     - Requirements
         - Interact with Mongo for results storage
         - Models/interfaces for storing results
-    - TODO: Acceptance Criteria
+    - Acceptance Criteria
+        - js-ecqme can save results from measure calculations in the execution engine
+        - js-ecqme can load and retrieve results from desired run
