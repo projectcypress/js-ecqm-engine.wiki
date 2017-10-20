@@ -9,8 +9,8 @@
 - Patient Source
     - Requirements
         - Interact with Mongo for all patient storage
-        - QDM (later, CQL version) Patient structure
-        - QDM (early, HQMF version) Patient structure
+        - QDM (early, CQL version) Patient structure
+        - QDM (later, HQMF version) Patient structure
         - Load QDM patient
         - Translate HDS Patient model to QDM (existing)
         - Load HDS patient
