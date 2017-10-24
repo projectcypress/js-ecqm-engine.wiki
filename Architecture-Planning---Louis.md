@@ -14,13 +14,22 @@
         - Load QDM patient
         - Translate HDS Patient model to QDM (existing)
         - Load HDS patient
-    - External Libraries to Integrate/Customize
+    - External Libraries/Resources
+        - Existing Models for both CQL and HQMF versions of QDM, just not in ES6 Javascript as we need it
+            - CQL
+                - qdm.5.3.xsd
+                - qdm-modelinfo-5.3.xml
+                - Generated Typescript models by Sam/Andy
+                - Need to ask out which one of the xml or xsd was used to generate the Typescript models, which tools were used, and then generate them to ES6 Javascript classes
         - patientapi
             - Translate HDS patient to QDM, version number of what HQMF uses
                 - Unclean in structure right now, even has extensions in hqmf2js.
                     May want to be refactored in a new branch to clean it up.
+            - 100% ready to be used in Javascript--called directly to translate the patient. Included as a gem file (thanks to Rails), called directly.
         - cql-patient-api
             - Translate HDS patient to QDM, version number of what CQL uses
+            - 100% ready to be used in Javascript--called directly to translate the patient. Included as a gem file (thanks to Rails), called directly.
+                - Literally calling `new CQL_QDM.CQLPatient(my_hds_patient)`
     - Acceptance Criteria
         - First Pass
             - Patient returned, consistent with cql-patient-api specs
@@ -45,6 +54,9 @@
     - Requirements
         - Execute HQMF measures against older QDM version patients
         - Execute CQL measures against newer QDM version patients
+    - Existing Libraries
+        - clinical_quality_language has the execution framework
+        - cql_qdm_patientapi also has the latest version of the browserified version of the execution framework, can be invoked directly in JavaScript
     - Acceptance Criteria
         - First pass
             - For CQL, take patients and measures as arguments, return results model with calculation results
