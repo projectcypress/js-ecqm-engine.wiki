@@ -13,5 +13,6 @@ Built with nodejs and mongoose with yarn package management.
 ### Getting Started
 
 1. Pull Repository: https://github.com/projectcypress/js-ecqm-engine.git
-2. Install Yarn: https://yarnpkg.com/en/docs/install#mac-stable (brew install yarn)
+2. Install Yarn: https://yarnpkg.com/en/docs/install#mac-stable ("brew install yarn")
+3. Run "yarn" in repository folder
 
